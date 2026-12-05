@@ -548,10 +548,10 @@ html{scroll-behavior:smooth}
     <p class="hero-sub">지도 위 핀을 누르면 그 자리의 파트가 바로 열려요.</p>
     <div class="chips">
       <span class="chip"><i class="dot g"></i>가동 <span id="liveParts">5</span>파트</span>
-      <span class="chip"><i class="dot y"></i>매주 목 09:00 스타일씨 출금 알림 · 캐시 36,834 C</span>
-      <span class="chip"><i class="dot g"></i>PTC 히터 페이백 31,570 C 입금 완료</span>
-      <span class="chip"><i class="dot r"></i>체험단 리뷰 3건 · 오늘 쿠프즈 마감</span>
-      <span class="chip"><i class="dot y"></i>퀴즈 후보 3건 · 하남 12/12 마감</span>
+      <span class="chip"><i class="dot y"></i>매주 목 09:00 스타일씨 출금 알림 · 캐시 36,844 C</span>
+      <span class="chip"><i class="dot g"></i>수선패드 페이백 5,800 C · 12/7 지급 예정</span>
+      <span class="chip"><i class="dot r"></i>체험단 선정 2건 · 제철달력 12/10 마감</span>
+      <span class="chip"><i class="dot y"></i>퀴즈 후보 3건 · 교보교육재단 12/10 마감</span>
     </div>
     <div class="tiles">
       <button class="tile" type="button" data-jump="jobs">
@@ -684,7 +684,7 @@ window.__YEJI_DATA__ = [{"badges":[{"cls":"badge","text":"매일 05:14"},{"cls":
     selected:  { name: '선정', cell: 'is-sel', tag: 'tri-selected', accent: '#3FA46F', hint: '구매 끝 · 리뷰 제출 전' },
     review:    { name: '검수중', cell: 'is-rev', tag: 'tri-review', accent: '#5B8DEF', hint: '리뷰 검수 결과 대기' },
     approved:  { name: '승인완료', cell: 'is-appr', tag: 'tri-approved', accent: '#E8B33C', hint: '페이백 지급 예정' },
-    completed: { name: '종료', cell: 'is-end', tag: 'tri-completed', accent: '#8B8375', hint: '리뷰 제출 완료 · 페이백 지급 완료' }
+    completed: { name: '종료', cell: 'is-end', tag: 'tri-completed', accent: '#8B8375', hint: '리뷰 제출 완료 · 검수·지급 마무리' }
   };
   var TRI_ORDER = ['selected', 'review', 'approved', 'completed'];
   var STORE_KEY = 'yeji-office-checks-v1';
@@ -1012,10 +1012,10 @@ window.__YEJI_DATA__ = [{"badges":[{"cls":"badge","text":"매일 05:14"},{"cls":
     });
 
     return '<div class="tri-sum">' +
-      '<div class="tri-sum-head"><b>체험단 요약</b><span>StyleC MY체험단 · 12.05 기준</span></div>' +
+      '<div class="tri-sum-head"><b>체험단 요약</b><span>StyleC MY체험단 · 12.06 기준</span></div>' +
       table +
       (state.q ? '<p class="tri-total">검색 결과 <b>' + list.length + '건</b>만 세었어요.</p>' : '') +
-      '<p class="tri-past">신청만 해두고 결과를 기다리는 건은 이 방과 따로 세지 않았어요(지금 신청중 46건). 페이백은 스타일씨 캐시로 들어옵니다.</p>' +
+      '<p class="tri-past">신청만 해두고 결과를 기다리는 건은 이 방과 따로 세지 않았어요(지금 신청중 51건). 페이백은 스타일씨 캐시로 들어옵니다.</p>' +
       '</div>' +
       '<div class="tri-bar" role="group" aria-label="체험단 상태">' + tabs + '</div>' +
       body;
