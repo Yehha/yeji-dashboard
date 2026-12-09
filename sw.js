@@ -6,7 +6,7 @@
  *  - 아이콘·매니페스트 같은 정적 파일은 캐시를 먼저 쓰고 뒤에서 조용히 갱신한다.
  *  - 캐시 키는 항상 URL 문자열로 저장한다(주소 뒤 ?쿼리는 화면 키에서 뺀다).
  */
-const CACHE = 'jadu-office-v12';
+const CACHE = 'jadu-office-v13';
 const PRECACHE = [
   './',
   './index.html',
