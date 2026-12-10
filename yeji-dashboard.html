@@ -488,17 +488,6 @@ html{scroll-behavior:smooth}
 .room-stats .rt{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid #F6E3D6;border-radius:999px;padding:3px 9px}
 .room-stats .rt i{font-style:normal;font-size:9.5px;font-weight:800;color:#A99E86}
 .room-stats .rt b{font-size:11.5px;font-weight:800;color:#B4704E;font-variant-numeric:tabular-nums}
-.room-slim{
-  display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:11px 12px;
-  border:1px solid #F5E6DA;border-radius:18px;
-  background:linear-gradient(160deg,#FFFFFF 0%,#FFF8F2 100%);
-  box-shadow:0 6px 16px rgba(158,118,86,.07);
-}
-.room-slim img{width:62px;height:62px;flex:none;border-radius:14px;object-fit:cover;border:1px solid #F3E2D5;background:#fff}
-.room-slim .room-body{padding:0;margin:0;flex:1;min-width:0}
-.room-slim .room-name{font-size:13.5px}
-.room-slim .room-desc{margin:2px 0 0;font-size:11px}
-.room-slim .room-stats{margin:7px 0 0}
 .room-tabs{display:flex;gap:6px;margin:0 0 12px;padding:5px;background:#FBF6EE;border:1px solid #F1E9DA;border-radius:15px}
 .room-tab{
   flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;
@@ -1368,7 +1357,7 @@ window.__YEJI_DATA__ = [{"badges":[{"cls":"badge","text":"매일 05:14"},{"cls":
       '<div class="card-body">' + draftBodyHTML(card) + '</div>' +
     '</article>';
   }
-  /* 체험단 방 상단 배너 — 새로 그린 3D 체험단 매니저 방 */
+  /* 체험단 방 상단 배너 — 체험단을 골랐을 때만 그리는 3D 체험단 매니저 방 */
   function roomStatsHTML(cnt, drafted){
     return '<div class="room-stats">' +
       '<span class="rt"><i>진행 중</i><b>' + cnt.active + '</b></span>' +
@@ -1378,20 +1367,8 @@ window.__YEJI_DATA__ = [{"badges":[{"cls":"badge","text":"매일 05:14"},{"cls":
       '<span class="rt"><i>승인완료</i><b>' + cnt.approved + '</b></span>' +
     '</div>';
   }
-  function trialRoomHTML(cnt, drafted, compact){
+  function trialRoomHTML(cnt, drafted){
     var desc = '<p class="room-desc">스타일씨 체험단과 리뷰 초안을 한곳에서 관리해요. 상자를 열고, 사진을 찍고, 초안을 다듬는 자리예요.</p>';
-    if (compact){
-      return '<div class="room-slim">' +
-        '<img src="' + TRIAL_ROOM_IMG + '" alt="체험단 매니저 골든 햄스터의 3D 방" width="62" height="62">' +
-        '<div class="room-body">' +
-          '<p class="room-role">TRIAL ROOM</p>' +
-          '<p class="room-name">체험단 전담 매니저의 방</p>' +
-          desc +
-          roomStatsHTML(cnt, drafted) +
-        '</div>' +
-        '<button class="staff-open" type="button" data-jump="trial" data-sub="drafts">초안 관리 →</button>' +
-      '</div>';
-    }
     return '<div class="room">' +
       '<div class="room-pic">' +
         '<img src="' + TRIAL_ROOM_IMG + '" alt="체험단 매니저 골든 햄스터가 선물 상자·카메라·리뷰 노트와 함께 일하는 3D 아이소메트릭 방" width="640" height="640">' +
@@ -1487,7 +1464,7 @@ window.__YEJI_DATA__ = [{"badges":[{"cls":"badge","text":"매일 05:14"},{"cls":
       }
       if (!hidden) anyVisible = true;
 
-      /* 체험단 방은 들어가면 새 3D 매니저 방 + 두 서브메뉴(체험단 메뉴 / 초안 관리)로 나뉜다 */
+      /* 체험단 방은 체험단을 골랐을 때만 연다 — 전체 화면에서는 방 그림 없이 카드만 */
       var bodyHTML;
       if (key === 'trial'){
         var cnt = mgrCounts(mgrPool());
@@ -1495,13 +1472,13 @@ window.__YEJI_DATA__ = [{"badges":[{"cls":"badge","text":"매일 05:14"},{"cls":
         if (bmOn){
           bodyHTML = trialBodyHTML(list);
         } else if (visibleTab === 'trial'){
-          bodyHTML = trialRoomHTML(cnt, drafted, false) +
+          bodyHTML = trialRoomHTML(cnt, drafted) +
             roomTabsHTML(list.length, drafted) +
             (state.sub === 'drafts'
               ? draftsHTML(cnt, mgrSort(mgrSet()))
               : trialBodyHTML(list));
         } else {
-          bodyHTML = trialRoomHTML(cnt, drafted, true) + trialBodyHTML(list);
+          bodyHTML = trialBodyHTML(list);
         }
       } else {
         bodyHTML = '<div class="list">' + list.map(itemHTML).join('') + '</div>';
