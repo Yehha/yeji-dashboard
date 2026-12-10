@@ -518,6 +518,14 @@ html{scroll-behavior:smooth}
 .draft-open:hover{background:#FDEDF3;border-color:#EFC2D3}
 .draft-open:active{transform:scale(.97)}
 .draft-open:focus-visible{outline:2px solid #E3BC4E;outline-offset:2px}
+.draft-btn{
+  flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid #F3D9E3;
+  background:#FFF7FA;font-size:13px;line-height:1;cursor:pointer;display:grid;place-items:center;
+  transition:background .18s,border-color .18s,transform .12s;
+}
+.draft-btn:hover{background:#FDEDF3;border-color:#EFC2D3}
+.draft-btn:active{transform:scale(.94)}
+.draft-btn:focus-visible{outline:2px solid #E3BC4E;outline-offset:2px}
 .staff{
   display:flex;align-items:center;gap:13px;margin:0 0 12px;padding:13px 14px;
   border:1px solid #F8E2EA;border-radius:18px;
@@ -1055,6 +1063,10 @@ window.__YEJI_DATA__ = [{"badges":[{"cls":"badge","text":"매일 05:14"},{"cls":
             (card.sub ? '<span class="card-sub">' + esc(card.sub) + '</span>' : '') + money +
           '</button>' +
           '<span class="head-acts">' +
+            (card.section === 'trial' && (card.draft || card.status === 'selected' || card.status === 'review')
+              ? '<button class="draft-btn" type="button" data-draft="' + esc(card.id) + '" aria-label="' +
+                (card.draft ? '리뷰 초안 보기' : '리뷰 초안 요청') + '" title="' + (card.draft ? '리뷰 초안 보기' : '리뷰 초안 요청') + '">✍️</button>'
+              : '') +
             '<button class="bm-btn" type="button" data-bm="' + esc(card.id) + '" aria-pressed="' +
               (booked ? 'true' : 'false') + '" aria-label="' + (booked ? '책갈피에서 빼기' : '책갈피에 저장') +
               '" title="책갈피">🔖</button>' +
@@ -1728,8 +1740,9 @@ window.__YEJI_DATA__ = [{"badges":[{"cls":"badge","text":"매일 05:14"},{"cls":
       setSub(subBtn.getAttribute('data-sub'));
       return;
     }
-    var draftJumpBtn = e.target.closest('.draft-open');
+    var draftJumpBtn = e.target.closest('[data-draft]');
     if (draftJumpBtn){
+      e.stopPropagation();
       openDraft(draftJumpBtn.getAttribute('data-draft'));
       return;
     }
