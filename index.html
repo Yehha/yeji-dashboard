@@ -84,7 +84,7 @@ a{color:inherit}
 .tab:hover{border-color:#E6DFCF;color:var(--ink);transform:translateY(-1px)}
 .tab[aria-pressed="true"]{background:#2C2A25;color:#fff;border-color:#2C2A25;box-shadow:0 8px 18px rgba(44,42,37,.2)}
 .tab[aria-pressed="true"] .tab-sub{color:#CFC8B9}
-.tab:focus-visible,.tile:focus-visible,.pin:focus-visible,.card-toggle:focus-visible,.tick:focus-visible,.bm-btn:focus-visible,.bm-toggle:focus-visible,.bm-scope-btn:focus-visible,.link:focus-visible,.clear:focus-visible,.del-btn:focus-visible,.toast-undo:focus-visible,.restore-all:focus-visible,.empty-restore:focus-visible{
+.tab:focus-visible,.tile:focus-visible,.pin:focus-visible,.card-toggle:focus-visible,.tick:focus-visible,.bm-btn:focus-visible,.bm-toggle:focus-visible,.bm-scope-btn:focus-visible,.link:focus-visible,.clear:focus-visible,.del-btn:focus-visible,.toast-undo:focus-visible,.restore-all:focus-visible,.empty-restore:focus-visible,.edit-open:focus-visible,.tedit-field:focus-visible,.tedit-save:focus-visible,.tedit-cancel:focus-visible,.tedit-reset:focus-visible{
   outline:2px solid #E3BC4E;outline-offset:2px;
 }
 
@@ -474,6 +474,60 @@ html{scroll-behavior:smooth}
   .tri-table th,.tri-table td{padding:5px 1px}
   .tri-table thead th{font-size:9px}
   .mb b{font-size:11.5px}
+}
+
+/* ---------- 체험단 카드 직접 수정 (인라인 폼) ---------- */
+.edit-open{
+  border:1px solid #E2DAF6;background:#fff;border-radius:999px;padding:6.5px 12px;
+  font-size:11.5px;font-weight:800;color:#6A5ACD;cursor:pointer;
+  transition:background .16s,border-color .16s,transform .12s;white-space:nowrap;
+}
+.card-acts .edit-open{margin-right:auto}
+.card-acts .draft-open{margin-right:0}
+.edit-open:hover{background:#F5F1FE;border-color:#D3C6F3}
+.edit-open:active{transform:scale(.97)}
+.item.edited{border-color:#E4D9F6}
+.tag.edited{background:#F2EDFF;color:#6A5ACD;border:1px solid #E2D9F7}
+.tedit{
+  margin:12px 0 0;border:1px solid #E9E3F7;border-radius:14px;
+  background:#FCFAFF;padding:11px 11px 10px;
+}
+.tedit-head{display:flex;align-items:center;gap:6px;margin:0 0 9px;flex-wrap:wrap}
+.tedit-head b{font-size:12px;font-weight:800;color:#544A7E;letter-spacing:-.01em}
+.tedit-badge{margin-left:auto;font-size:9.5px;font-weight:800;color:#6A5ACD;background:#F2EDFF;border:1px solid #E2D9F7;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.tedit-row{display:block;margin:0 0 8px}
+.tedit-row > span{display:block;font-size:10.5px;font-weight:800;color:#A79D8B;margin:0 0 4px;letter-spacing:.01em}
+.tedit-field{
+  width:100%;border:1px solid #E7E1F3;border-radius:10px;background:#fff;
+  padding:8px 10px;font:inherit;font-size:12px;line-height:1.5;color:#3E382E;outline:none;
+}
+.tedit-field:focus{border-color:#C9B8EF;box-shadow:0 0 0 3px #F2EDFF}
+select.tedit-field{appearance:none;-webkit-appearance:none;background-image:none}
+textarea.tedit-field{resize:vertical;min-height:82px;line-height:1.6}
+.tedit-money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.tedit-money label{display:block;min-width:0}
+.tedit-money span{display:block;font-size:10px;font-weight:800;color:#A79D8B;margin:0 0 4px;white-space:nowrap;letter-spacing:-.01em}
+.tedit-money .tedit-field{padding:8px 7px;font-size:11.5px;text-align:right;font-variant-numeric:tabular-nums}
+.tedit-acts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.tedit-acts button{
+  flex:1 1 0;min-width:0;border-radius:999px;padding:9px 10px;
+  font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;
+  transition:background .16s,border-color .16s,transform .12s;
+}
+.tedit-acts button:active{transform:scale(.98)}
+.tedit-cancel{border:1px solid var(--line);background:#fff;color:#7A7264}
+.tedit-cancel:hover{background:#F7F4EC}
+.tedit-save{border:1px solid #6A5ACD;background:#6A5ACD;color:#fff}
+.tedit-save:hover{background:#5B4CBE;border-color:#5B4CBE}
+.tedit-reset{border:1px solid #F2DBD4;background:#FFF9F6;color:#B8564A}
+.tedit-reset:hover{background:#FCEBE5;border-color:#E8BFB4}
+@media (max-width:560px){
+  .edit-open{font-size:11px;padding:6px 10px}
+  .tedit{padding:10px 9px 9px}
+  .tedit-field{font-size:11.5px;padding:7px 9px}
+  .tedit-money{gap:5px}
+  .tedit-money .tedit-field{padding:7px 6px;font-size:11px}
+  .tedit-acts button{font-size:11px;padding:8px 6px}
 }
 
 /* ---------- 체험단 방 안의 '체험단 매니저 방' (trial) ---------- */
@@ -999,6 +1053,7 @@ window.__YEJI_DATA__ = [{"badges":[{"cls":"badge","text":"매일 05:14"},{"cls":
     } else if (card.section === 'trial'){
       var st = TRI[card.status] || TRI.selected;
       out.push({ text: st.name, cls: st.tag });
+      if (isEdited(card.id)) out.push({ text: '직접 수정됨', cls: 'edited' });
       if (dd) out.push({ text: (card.status === 'approved' ? '지급 ' : '마감 ') + dd.text, cls: 'dday ' + dd.cls });
       if (card.kind) out.push({ text: card.kind, cls: 'muted' });
     } else {
@@ -1052,12 +1107,21 @@ window.__YEJI_DATA__ = [{"badges":[{"cls":"badge","text":"매일 05:14"},{"cls":
       draftBtn = '<button class="draft-open" type="button" data-draft="' + esc(card.id) + '">' +
         (card.draft ? '✍️ 초안 보기' : '✍️ 초안 요청') + '</button>';
     }
-    body += '<div class="card-acts">' + draftBtn +
+    /* 체험단 카드는 항목을 직접 고칠 수 있다 — 누르면 카드 안에 수정 폼이 열린다 */
+    if (card.section === 'trial' && editOpen[card.id]){
+      body += trialEditFormHTML(card);
+    }
+    var editBtn = '';
+    if (card.section === 'trial'){
+      editBtn = '<button class="edit-open" type="button" data-edit="' + esc(card.id) + '" aria-expanded="' +
+        (editOpen[card.id] ? 'true' : 'false') + '">' + (editOpen[card.id] ? '✏️ 수정 닫기' : '✏️ 수정') + '</button>';
+    }
+    body += '<div class="card-acts">' + editBtn + draftBtn +
       '<button class="del-btn" type="button" data-del="' + esc(card.id) + '" aria-label="이 항목 삭제">삭제</button>' +
       '</div>';
     return '' +
       '<article class="item' + (doneIds[card.id] ? ' done' : '') + (openIds[card.id] ? ' open' : '') +
-        (booked ? ' bookmarked' : '') +
+        (booked ? ' bookmarked' : '') + (isEdited(card.id) ? ' edited' : '') +
         '" data-id="' + esc(card.id) + '" style="--accent:' + accent + '">' +
         '<div class="card-head">' +
           '<button class="card-toggle" type="button" aria-expanded="' + (openIds[card.id] ? 'true' : 'false') + '">' +
@@ -1110,6 +1174,214 @@ window.__YEJI_DATA__ = [{"badges":[{"cls":"badge","text":"매일 05:14"},{"cls":
       });
     }
     return copy;
+  }
+
+  /* ---- 체험단 카드 직접 수정 (이 기기에만 저장) ----
+     빌드 데이터는 그대로 두고, 이 기기에서 고친 값만 얹어서 보여준다.
+     저장 키: yeji-trial-edits-v1 → { "tri-sel-9": { title, status, price, ... } }
+     원본값은 ORIG에 따로 두었다가 '원래대로'로 되돌릴 때 쓴다. */
+  var EDIT_KEY = 'yeji-trial-edits-v1';
+  var EDIT_FIELDS = ['title', 'sub', 'status', 'kind', 'price', 'payback', 'net', 'deadline', 'note'];
+  var EDITS = {};
+  var ORIG = {};
+  var editOpen = {};
+
+  function hasField(o, k){ return Object.prototype.hasOwnProperty.call(o, k); }
+  function copyJSON(v){ return (v === undefined || v === null) ? v : JSON.parse(JSON.stringify(v)); }
+  function blank(v){ return v === null || v === undefined || v === ''; }
+  function sameField(a, b){
+    if (blank(a) && blank(b)) return true;
+    return String(a) === String(b);
+  }
+  function normMoney(v){
+    if (blank(v)) return null;
+    var n = Number(String(v).replace(/[^0-9.\-]/g, ''));
+    return isNaN(n) ? null : Math.round(n);
+  }
+  function normDeadline(v){
+    if (blank(v)) return null;
+    var m = String(v).trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return m ? (m[1] + '-' + m[2] + '-' + m[3] + 'T23:59:00+09:00') : null;
+  }
+  function normEditValue(f, v){
+    if (f === 'price' || f === 'payback' || f === 'net') return normMoney(v);
+    if (f === 'status') return TRI[v] ? v : null;
+    if (f === 'deadline') return normDeadline(v);
+    var s = (v === null || v === undefined) ? '' : String(v).trim();
+    return s === '' ? null : s;
+  }
+  function dateValue(iso){
+    if (!iso) return '';
+    var m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return m ? (m[1] + '-' + m[2] + '-' + m[3]) : '';
+  }
+  function trialMoneyLine(card){
+    if (typeof card.price !== 'number') return '';
+    return won(card.price) + ' − ' + cash(card.payback || 0) + ' = ' + won(card.net || 0);
+  }
+
+  /* 원본값을 카드마다 하나씩 떠 둔다 (화면 그리기 전에 한 번만) */
+  DATA.forEach(function(c){
+    if (c.section !== 'trial') return;
+    var o = {};
+    EDIT_FIELDS.forEach(function(f){ o[f] = (c[f] === undefined) ? null : c[f]; });
+    o.kv = copyJSON(c.kv || []);
+    o.badges = copyJSON(c.badges || []);
+    o.search = c.search || '';
+    ORIG[c.id] = o;
+  });
+
+  try {
+    var rawEdit = window.localStorage.getItem(EDIT_KEY);
+    if (rawEdit){
+      var editObj = JSON.parse(rawEdit);
+      if (editObj && typeof editObj === 'object' && !Array.isArray(editObj)){
+        Object.keys(editObj).forEach(function(id){
+          var src = editObj[id];
+          if (!ORIG[id] || !src || typeof src !== 'object') return;
+          var keep = {};
+          EDIT_FIELDS.forEach(function(f){
+            if (hasField(src, f)) keep[f] = normEditValue(f, src[f]);
+          });
+          if (Object.keys(keep).length) EDITS[id] = keep;
+        });
+      }
+    }
+  } catch (e) {}
+
+  function applyTrialEditView(card){
+    var o = ORIG[card.id];
+    if (!o) return;
+    var e = EDITS[card.id] || null;
+    var edited = !!(e && Object.keys(e).length);
+    EDIT_FIELDS.forEach(function(f){
+      card[f] = (edited && hasField(e, f)) ? e[f] : o[f];
+    });
+    card.kv = copyJSON(o.kv);
+    card.badges = copyJSON(o.badges);
+    card.search = o.search;
+    card.edited = edited;
+    if (!edited) return;
+    /* 종류·실구매가 행은 고친 값에 맞춰 함께 바꾼다 */
+    var hasKind = false, hasNet = false;
+    card.kv.forEach(function(row){
+      if (row.k === '종류'){ hasKind = true; if (!blank(card.kind)) row.v = card.kind; }
+      else if (row.k === '실구매가'){ hasNet = true; var line = trialMoneyLine(card); if (line) row.v = line; }
+    });
+    if (!hasKind && !blank(card.kind)) card.kv.unshift({ k: '종류', v: card.kind });
+    if (!hasNet && typeof card.price === 'number') card.kv.push({ k: '실구매가', v: trialMoneyLine(card) });
+    /* 첫 상태 배지 글자도 고친 상태로 */
+    card.badges.forEach(function(b){
+      if (b && typeof b.cls === 'string' && b.cls.indexOf('tri-') === 0 && TRI[card.status]) b.text = TRI[card.status].name;
+    });
+    /* 검색도 고친 값까지 찾도록 */
+    card.search = o.search + ' ' + [card.title, card.kind, card.sub, card.note, TRI[card.status] ? TRI[card.status].name : ''].map(function(v){
+      return v == null ? '' : String(v);
+    }).join(' ').toLowerCase();
+  }
+
+  function applyAllTrialEdits(){ DATA.forEach(applyTrialEditView); }
+  applyAllTrialEdits();
+
+  function saveEdits(){
+    try { window.localStorage.setItem(EDIT_KEY, JSON.stringify(EDITS)); } catch (e) {}
+  }
+  function getEdit(id){ return EDITS[id] || null; }
+  function isEdited(id){ return !!EDITS[id]; }
+
+  /* 폼에서 올린 값을 원본과 비교해 다른 항목만 저장한다 */
+  function saveTrialEdit(id, patch){
+    var o = ORIG[id];
+    if (!o || !patch) return false;
+    var next = {};
+    EDIT_FIELDS.forEach(function(f){
+      if (!hasField(patch, f)) return;
+      var v = normEditValue(f, patch[f]);
+      if (!sameField(v, o[f])) next[f] = v;
+    });
+    var n = Object.keys(next).length;
+    if (n) EDITS[id] = next;
+    else delete EDITS[id];
+    saveEdits();
+    applyAllTrialEdits();
+    delete editOpen[id];
+    render();
+    showToast(n ? '수정 내용을 이 기기에 저장했어요' : '원래 값과 같아 변경 없이 닫았어요', null, '✏️');
+    return true;
+  }
+
+  function resetTrialEdit(id){
+    if (!EDITS[id]) return false;
+    delete EDITS[id];
+    saveEdits();
+    applyAllTrialEdits();
+    delete editOpen[id];
+    render();
+    showToast('수정을 지우고 원래 데이터로 되돌렸어요', null, '↩️');
+    return true;
+  }
+
+  function openEdit(id){
+    if (!id || !ORIG[id]) return false;
+    editOpen[id] = true;
+    openIds[id] = true;
+    render();
+    var el = document.querySelector('.item[data-id="' + id + '"]');
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return true;
+  }
+  function closeEdit(id){
+    if (!editOpen[id]) return false;
+    delete editOpen[id];
+    render();
+    return true;
+  }
+  function collectEditForm(id){
+    var form = document.querySelector('[data-edit-form="' + id + '"]');
+    if (!form) return false;
+    var patch = {};
+    $$('.tedit-field', form).forEach(function(el){
+      var f = el.getAttribute('data-field');
+      if (f) patch[f] = el.value;
+    });
+    if (!Object.keys(patch).length) return false;
+    return saveTrialEdit(id, patch);
+  }
+
+  function trialEditFormHTML(card){
+    var id = card.id;
+    var edited = isEdited(id);
+    var opts = TRI_ORDER.map(function(k){
+      return '<option value="' + k + '"' + (card.status === k ? ' selected' : '') + '>' + TRI[k].name + '</option>';
+    }).join('');
+    var num = function(f){ return typeof card[f] === 'number' ? String(card[f]) : ''; };
+    var val = function(v){ return blank(v) ? '' : String(v); };
+    return '<div class="tedit" data-edit-form="' + esc(id) + '">' +
+      '<div class="tedit-head"><b>✏️ 체험단 항목 수정</b>' +
+        (edited ? '<span class="tedit-badge">직접 수정됨</span>' : '') + '</div>' +
+      '<label class="tedit-row"><span>상품명</span>' +
+        '<input class="tedit-field" type="text" data-field="title" value="' + esc(card.title) + '" autocomplete="off"></label>' +
+      '<label class="tedit-row"><span>상태</span>' +
+        '<select class="tedit-field" data-field="status">' + opts + '</select></label>' +
+      '<label class="tedit-row"><span>종류</span>' +
+        '<input class="tedit-field" type="text" data-field="kind" value="' + esc(card.kind) + '" placeholder="예: 구매평, 페이백형, 방문·제공형" autocomplete="off"></label>' +
+      '<div class="tedit-money">' +
+        '<label><span>구매가(원)</span><input class="tedit-field" type="number" inputmode="numeric" min="0" step="1" data-field="price" value="' + esc(num('price')) + '"></label>' +
+        '<label><span>페이백(C)</span><input class="tedit-field" type="number" inputmode="numeric" min="0" step="1" data-field="payback" value="' + esc(num('payback')) + '"></label>' +
+        '<label><span>실구매가(원)</span><input class="tedit-field" type="number" inputmode="numeric" min="0" step="1" data-field="net" value="' + esc(num('net')) + '"></label>' +
+      '</div>' +
+      '<label class="tedit-row"><span>마감일</span>' +
+        '<input class="tedit-field" type="date" data-field="deadline" value="' + esc(dateValue(card.deadline)) + '"></label>' +
+      '<label class="tedit-row"><span>한 줄 요약</span>' +
+        '<input class="tedit-field" type="text" data-field="sub" value="' + esc(val(card.sub)) + '" placeholder="제목 아래에 보일 한 줄" autocomplete="off"></label>' +
+      '<label class="tedit-row"><span>상세 조건·메모</span>' +
+        '<textarea class="tedit-field" data-field="note" rows="4" placeholder="미션·구매 기한·주의사항처럼 고쳐 둘 내용">' + esc(val(card.note)) + '</textarea></label>' +
+      '<div class="tedit-acts">' +
+        (edited ? '<button class="tedit-reset" type="button" data-edit-reset="' + esc(id) + '">원래대로</button>' : '') +
+        '<button class="tedit-cancel" type="button" data-edit-cancel="' + esc(id) + '">취소</button>' +
+        '<button class="tedit-save" type="button" data-edit-save="' + esc(id) + '">저장</button>' +
+      '</div>' +
+    '</div>';
   }
 
   /* ---- 체험단 방: 상태별 묶음 + 요약 ---- */
@@ -1844,6 +2116,37 @@ window.__YEJI_DATA__ = [{"badges":[{"cls":"badge","text":"매일 05:14"},{"cls":
       var sid = saveBtn.getAttribute('data-save-memo');
       var ta = document.querySelector('.memo-input[data-memo="' + sid + '"]');
       saveMemo(sid, ta ? ta.value : '');
+      return;
+    }
+    /* 체험단 카드 직접 수정 — 폼 열기/닫기/저장/되돌리기 */
+    var editBtn = e.target.closest('[data-edit]');
+    if (editBtn){
+      e.stopPropagation();
+      if (e.preventDefault) e.preventDefault();
+      var editId = editBtn.getAttribute('data-edit');
+      if (editOpen[editId]) closeEdit(editId);
+      else openEdit(editId);
+      return;
+    }
+    var editSaveBtn = e.target.closest('[data-edit-save]');
+    if (editSaveBtn){
+      e.stopPropagation();
+      if (e.preventDefault) e.preventDefault();
+      collectEditForm(editSaveBtn.getAttribute('data-edit-save'));
+      return;
+    }
+    var editCancelBtn = e.target.closest('[data-edit-cancel]');
+    if (editCancelBtn){
+      e.stopPropagation();
+      if (e.preventDefault) e.preventDefault();
+      closeEdit(editCancelBtn.getAttribute('data-edit-cancel'));
+      return;
+    }
+    var editResetBtn = e.target.closest('[data-edit-reset]');
+    if (editResetBtn){
+      e.stopPropagation();
+      if (e.preventDefault) e.preventDefault();
+      resetTrialEdit(editResetBtn.getAttribute('data-edit-reset'));
       return;
     }
     var toggle = e.target.closest('.card-toggle');
