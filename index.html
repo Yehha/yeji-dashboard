@@ -1629,10 +1629,11 @@ window.__YEJI_DATA__ = [{"badges":[{"cls":"badge","text":"매일 05:14"},{"cls":
     var dd = ddayOf(card.deadline);
     var has = !!card.draft;
     var badges = '<span class="tag ' + st.tag + '">' + esc(st.name) + '</span>' +
+      (isEdited(card.id) ? '<span class="tag edited">직접 수정됨</span>' : '') +
       (dd ? '<span class="tag dday ' + dd.cls + '">' + esc((card.status === 'approved' ? '지급 ' : '마감 ') + dd.text) + '</span>' : '') +
       (has ? '<span class="tag draft-has">📝 초안 저장됨</span>' : '<span class="tag draft-none">⏳ 초안 없음</span>');
     return '<article class="item mgr' + (doneIds[card.id] ? ' done' : '') + (openIds[card.id] ? ' open' : '') +
-        (booked ? ' bookmarked' : '') +
+        (booked ? ' bookmarked' : '') + (isEdited(card.id) ? ' edited' : '') +
         '" data-id="' + esc(card.id) + '" style="--accent:' + st.accent + '">' +
       '<div class="card-head">' +
         '<button class="card-toggle" type="button" aria-expanded="' + (openIds[card.id] ? 'true' : 'false') + '">' +
@@ -1647,7 +1648,13 @@ window.__YEJI_DATA__ = [{"badges":[{"cls":"badge","text":"매일 05:14"},{"cls":
             (doneIds[card.id] ? 'true' : 'false') + '" aria-label="확인 표시">✓</button>' +
         '</span>' +
       '</div>' +
-      '<div class="card-body">' + draftBodyHTML(card) + '</div>' +
+      '<div class="card-body">' + draftBodyHTML(card) +
+        (editOpen[card.id] ? trialEditFormHTML(card) : '') +
+        '<div class="card-acts">' +
+          '<button class="edit-open" type="button" data-edit="' + esc(card.id) + '" aria-expanded="' +
+            (editOpen[card.id] ? 'true' : 'false') + '">' + (editOpen[card.id] ? '✏️ 수정 닫기' : '✏️ 수정') + '</button>' +
+        '</div>' +
+      '</div>' +
     '</article>';
   }
   /* 체험단 관리 방 — 상단 지도 자리에 단독으로 들어가는 3D 방.
